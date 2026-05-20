@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vanlife-api
+spec:
+  selector:
+    matchLabels:
+      app: vanlife-api
+  template:
+    metadata:
+      labels:
+        app: vanlife-api
+    spec:
+      containers:
+        - name: vanlife-api
+          image: kyraval/vanlife-api:1.0
+          env:
+            - name: PORT
+              value: "3000"
+            - name: DB_HOST
+              value: "10.10.3.16"
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_NAME
+              value: "vanlife"
+            - name: DB_USER
+              value: "vanlife_user"
+            - name: DB_PASSWORD
+              value: "vanlife_password"
+            - name: JWT_SECRET
+              value: supersecret
+            - name: JWT_EXPIRES_IN
+              value: 7d
+          ports:
+            - containerPort: 3000
